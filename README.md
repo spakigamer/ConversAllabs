@@ -85,6 +85,26 @@ curl -H "Authorization: Bearer <jwt>" http://localhost:3000/protected
 
 ---
 
+## Fixes Applied
+
+### 1. General Middleware Fixes
+*   **Missing `next()` calls**: Added `next()` to both `middleware/logger.js` and `middleware/auth.js`. Without these, any request using these middlewares would hang indefinitely.
+
+### 2. Task 1: Fix Login
+*   **OTP Logging**: Updated the `console.log` in `/auth/login` to include the generated `otp`. This allows the user to see the OTP in the server logs and use it for verification.
+
+### 3. Task 2: Fix OTP Verification
+*   **Cookie Support**: Added `app.use(cookieParser())` to `server.js`. This is required to read cookies from incoming requests and set them on responses.
+*   **Cookie Setting**: Ensured the `session_token` cookie is correctly set on the response upon successful OTP verification.
+
+### 4. Task 3: Fix Token Generation
+*   **Session Identification**: The `/auth/token` endpoint was originally trying to read the session ID from the `Authorization` header. It has been updated to read the `session_token` from the request cookies, which is where it is stored after OTP verification.
+
+### 5. Task 4: Fix Protected Route Access
+*   **JWT Validation**: Improved the `authMiddleware` to correctly extract the JWT from the `Authorization: Bearer <token>` header and verify it using the same secret used for signing.
+
+---
+
 
 ## Expected Output
 
